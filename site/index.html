@@ -42,19 +42,19 @@ a{color:inherit}
 .intro{position:relative;align-self:center;padding-top:16vh;z-index:3}
 .intro p{margin:0 0 22px;max-width:27ch;font-size:clamp(16px,1.4vw,19px)}
 .photo{position:relative;margin-bottom:-2px;z-index:2;align-self:end;justify-self:center;width:100%;max-width:400px}
-.photo img{display:block;width:100%;height:auto;filter:drop-shadow(4px 0px 0 #fff) drop-shadow(-4px 0px 0 #fff) drop-shadow(0px 4px 0 #fff) drop-shadow(0px -4px 0 #fff) drop-shadow(4px 0px 0 #B6FF3B) drop-shadow(-4px 0px 0 #B6FF3B) drop-shadow(0px 4px 0 #B6FF3B) drop-shadow(0px -4px 0 #B6FF3B) drop-shadow(2px 0px 0 #0B0F2E) drop-shadow(-2px 0px 0 #0B0F2E) drop-shadow(0px 2px 0 #0B0F2E) drop-shadow(0px -2px 0 #0B0F2E) drop-shadow(0 20px 30px rgba(10,20,80,.25))}
+.photo img{display:block;width:106.78%;max-width:none;height:auto;margin:-3.39%;filter:drop-shadow(0 20px 30px rgba(10,20,80,.25))}
 .badge{position:relative;justify-self:end;align-self:start;margin-top:70px;z-index:3;animation:swing 5s ease-in-out infinite;transform-origin:50% 0}
 @keyframes swing{50%{transform:rotate(-4deg)}}
 .desk{position:relative;z-index:4;height:clamp(90px,16vh,150px);background:#fff;border-top:2px solid var(--ink);margin-top:-40px}
 .desk svg{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);width:min(300px,52vw)}
-.st{position:absolute;z-index:5;animation:bob 4s ease-in-out infinite}
+.st{position:absolute;z-index:5;will-change:transform;animation:bob 4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px) rotate(-6deg)}}
 .proof{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .proof span{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:2px 9px;font-size:13px;font-weight:600}
 /* exe */
 .exe-wrap{height:220vh;position:relative}
 .exe-pin{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:12px 12px 84px}
-.exe{width:100%;height:100%;max-width:1400px;transform:scale(var(--k,.7));border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(10,20,80,.5)}
+.exe{width:100%;height:100%;max-width:1400px;transform:scale(var(--k,.7));will-change:transform;border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(10,20,80,.5)}
 .wt{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--blue);color:#fff;border-bottom:2px solid var(--ink);font:800 15px Archivo,sans-serif;font-stretch:125%;letter-spacing:.03em}
 .wt .ctl{margin-left:auto;display:flex;gap:5px}.wt .ctl i,.ctl button{width:22px;height:22px;background:#fff;border:2px solid var(--ink);border-radius:3px;display:grid;place-items:center;color:var(--ink);font:700 12px Geist;font-style:normal;padding:0}
 .ctl button{cursor:pointer;width:32px;height:32px}
@@ -73,16 +73,15 @@ a{color:inherit}
 .psd .tl svg{width:18px;height:18px}
 .doc{display:flex;flex-direction:column}
 .doc .tab{background:#fff;color:var(--ink);font-size:12px;padding:4px 10px;border-bottom:2px solid var(--ink);border-radius:0 8px 0 0}
-.art{flex:1;position:relative;min-height:300px;background:var(--blue);background-image:linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.06) 75%),linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.06) 75%);background-size:28px 28px;background-position:0 0,14px 14px;border-radius:0 0 8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));align-content:center;gap:12px 6px;padding:100px 14px 22px}
-.role{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:6px;cursor:pointer;color:inherit;font:inherit}
-.role svg{width:clamp(44px,min(5vw,8vh),70px);height:clamp(44px,min(5vw,8vh),70px);filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));animation:float 3.2s ease-in-out infinite;animation-delay:calc(var(--d) * -.45s)}
-.role:nth-of-type(even){margin-top:min(26px,3vh)}
+.art{flex:1;position:relative;min-height:300px;background:var(--blue);background-image:linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.06) 75%),linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.06) 75%);background-size:28px 28px;background-position:0 0,14px 14px;border-radius:0 0 8px 0;display:block;overflow:hidden}
+.role{position:absolute;transform:translate(-50%,-50%) rotate(var(--rot,0deg));display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:6px;cursor:pointer;color:inherit;font:inherit}
+.role svg{width:var(--ic,56px);height:var(--ic,56px);will-change:transform;animation:float 3.2s ease-in-out infinite;animation-delay:calc(var(--d) * -.45s)}
 .role:hover svg{animation-play-state:paused;transform:translateY(-6px) rotate(-6deg) scale(1.08)}
 .role[aria-pressed=true] svg{animation:pop .5s ease,float 3.2s ease-in-out .5s infinite}
 @keyframes float{50%{transform:translateY(-8px) rotate(3deg)}}
 @keyframes pop{40%{transform:scale(1.25) rotate(-8deg)}}
 .props.flash{animation:pop2 .35s ease}@keyframes pop2{40%{transform:translateY(-4px) rotate(-1deg)}}
-.role span{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:2px 8px;font:700 13px Geist;text-align:center;max-width:100%}
+.role span{white-space:nowrap;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:2px 8px;font:700 13px Geist;text-align:center;max-width:100%}
 .role[aria-pressed=true]{outline:2px dashed #fff;outline-offset:2px}
 .role[aria-pressed=true] span{background:var(--lime)}
 .pick{position:absolute;right:12px;top:12px;width:92px;height:92px;z-index:2}.pick path{transform-origin:50px 50px;animation:spin 10s linear infinite}
@@ -184,7 +183,7 @@ a{color:inherit}
 .road.pin .map{width:min(1000px,calc((100svh - 250px)*1.49));margin:14px auto 0}
 .stop{transition:transform .25s,background .25s}.stop.on{background:var(--lime)}@media(min-width:601px){.stop.on{transform:translate(0,-50%) scale(1.06)}}
 .car{position:absolute;width:clamp(54px,7vw,80px);height:auto;transform:translate(-50%,-60%);z-index:3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
-.hd{position:absolute;height:auto;z-index:3;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(10,20,80,.35));animation:bob 4s ease-in-out infinite}
+.hd{position:absolute;height:auto;z-index:3;will-change:transform;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(10,20,80,.35));animation:bob 4s ease-in-out infinite}
 /* contact */
 .end{background-color:var(--lime);background-image:linear-gradient(rgba(11,15,46,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(11,15,46,.08) 1px,transparent 1px);background-size:44px 44px;padding:clamp(80px,10vw,140px) 5vw 120px;position:relative;overflow:hidden}
 .ghost{position:absolute;left:-2vw;right:-2vw;font:900 clamp(60px,11vw,160px) Archivo;font-stretch:125%;color:transparent;-webkit-text-stroke:2px rgba(11,15,46,.14);white-space:nowrap;pointer-events:none}
@@ -257,7 +256,7 @@ dialog .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.stack span
    <a class="btn" href="#kontak">Hubungi saya</a>
    <div class="proof"><span>4+ thn Flutter</span><span>10 proyek</span><span>Flutter · BLoC · Firebase</span></div>
   </div>
-  <div class="photo"><img src="img/me.png" alt="Foto Tengku Alfarizi" width="354" height="472"></div>
+  <div class="photo"><img src="img/me-o.webp" alt="Foto Tengku Alfarizi" width="378" height="496" fetchpriority="high"></div>
   <div class="badge" aria-hidden="true">
    <svg width="190" height="300" viewBox="0 0 190 300"><path d="M70 0l10 110M120 0l-10 110" stroke="#1F4BFF" stroke-width="14"/><rect x="82" y="104" width="26" height="18" rx="3" fill="#c9cfdf" stroke="#0B0F2E" stroke-width="3"/><rect x="10" y="120" width="170" height="170" rx="16" fill="#fff" stroke="#0B0F2E" stroke-width="3"/><path d="M95.0 136.0L100.4 145.7L110.0 140.0L109.8 151.2L121.0 151.0L115.3 160.6L125.0 166.0L115.3 171.4L121.0 181.0L109.8 180.8L110.0 192.0L100.4 186.3L95.0 196.0L89.6 186.3L80.0 192.0L80.2 180.8L69.0 181.0L74.7 171.4L65.0 166.0L74.7 160.6L69.0 151.0L80.2 151.2L80.0 140.0L89.6 145.7z" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/><text x="95" y="170.5" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="12" fill="#0B0F2E">HALO!</text><rect x="22" y="212" width="146" height="60" fill="#fff" stroke="#1F4BFF" stroke-width="3"/><rect x="22" y="212" width="146" height="14" fill="#1F4BFF"/><text x="28" y="223" font-family="monospace" font-size="9" fill="#fff">DEVELOPER.EXE</text><text x="95" y="246" text-anchor="middle" font-family="monospace" font-weight="700" font-size="13" fill="#1F4BFF">TENGKU</text><text x="95" y="262" text-anchor="middle" font-family="monospace" font-weight="700" font-size="13" fill="#1F4BFF">ALFARIZI</text></svg>
   </div>
@@ -278,7 +277,7 @@ dialog .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.stack span
     <h2>Satu orang, satu stack utuh.</h2>
     <p>Dari layar di HP sampai API di belakangnya, saya bekerja dekat dengan backend dan product. Pilih satu untuk melihat perkakasnya.</p>
     <a href="#karya" style="color:#fff;font-weight:600">Lihat proyek →</a>
-    <div class="props" aria-live="polite"><img class="hd" src="img/head.png" alt="" style="right:-34px;top:-66px;width:86px;transform:rotate(8deg)"><small id="pl"></small><h3 id="pt"></h3><p id="pd"></p><div class="tags" id="pg"></div></div>
+    <div class="props" aria-live="polite"><img loading="lazy" decoding="async" class="hd" src="img/head.png" alt="" style="right:-34px;top:-66px;width:86px;transform:rotate(8deg)"><small id="pl"></small><h3 id="pt"></h3><p id="pd"></p><div class="tags" id="pg"></div></div>
    </div>
    <div class="psd">
     <div class="tl" aria-hidden="true"><svg><use href="#i-cursor"/></svg><svg><use href="#i-pen"/></svg><svg><use href="#i-spark"/></svg><svg><use href="#i-win"/></svg></div>
@@ -304,8 +303,8 @@ dialog .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.stack span
  <div class="row"><a class="btn" href="https://www.recharge.id/">Kunjungi recharge.id</a></div>
  <div class="kb" aria-label="Stack"><div class="kc"><b>UI & State</b><span>Flutter</span><span>BLoC</span></div><div class="kc"><b>Data & DI</b><span>Dio</span><span>GetX DI</span></div><div class="kc"><b>Cloud</b><span>AWS Cognito</span><span>Firebase</span></div></div>
  <div class="show">
-  <img class="banner" src="img/recharge.png" alt="Banner aplikasi ReCharge" width="1280" height="720">
-  <img class="hd" src="img/head.png" alt="" style="right:-2%;bottom:52%;width:clamp(70px,10vw,120px);transform:rotate(10deg);z-index:4"><img class="ph" src="img/rc-home.webp" alt="Layar beranda ReCharge" width="718" height="1599">
+  <img loading="lazy" decoding="async" class="banner" src="img/recharge.png" alt="Banner aplikasi ReCharge" width="1280" height="720">
+  <img loading="lazy" decoding="async" class="hd" src="img/head.png" alt="" style="right:-2%;bottom:52%;width:clamp(70px,10vw,120px);transform:rotate(10deg);z-index:4"><img loading="lazy" decoding="async" class="ph" src="img/rc-home.webp" alt="Layar beranda ReCharge" width="718" height="1599">
   <div class="stat" style="left:-2%;top:14%;background:var(--rcy);color:var(--ink)">QR<small style="color:var(--ink)">sewa & kembalikan</small></div>
   <div class="stat" style="left:30%;bottom:-26px;transform:rotate(4deg);background:var(--rcg);color:var(--ink)">2023 →<small style="color:var(--ink)">rilis & terus jalan</small></div>
  </div>
@@ -318,10 +317,10 @@ dialog .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.stack span
  <div class="row"><a class="btn" href="https://voltaindonesia.com/">voltaindonesia.com</a><a class="btn" href="https://www.sewamotorlistrik.com/">sewamotorlistrik.com</a></div>
  <div class="kb" aria-label="Stack"><div class="kc"><b>UI & State</b><span>Flutter</span><span>BLoC</span></div><div class="kc"><b>Data & DI</b><span>Dio</span><span>GetX DI</span></div><div class="kc"><b>Cloud & IoT</b><span>Firebase</span><span>IoT</span></div></div>
  <div class="show">
-  <div class="banner vb"><div class="logos"><img src="img/volta.webp" alt="Logo Volta" width="1199" height="365"><img src="img/semolis.webp" alt="Logo SeMoLis" width="272" height="133"><span class="sgb">SGB<small>Battery Swap</small></span></div></div>
-  <img class="ph pv" src="img/volta-app.webp" alt="Layar beranda aplikasi Volta" width="750" height="1988">
-  <img class="ph ps" src="img/semolis-app.webp" alt="Layar beranda aplikasi SeMoLis" width="750" height="2086">
-  <img class="hd" src="img/head.png" alt="" style="right:-3%;top:-60px;width:clamp(70px,10vw,120px);transform:rotate(10deg);z-index:4">
+  <div class="banner vb"><div class="logos"><img loading="lazy" decoding="async" src="img/volta.webp" alt="Logo Volta" width="1199" height="365"><img loading="lazy" decoding="async" src="img/semolis.webp" alt="Logo SeMoLis" width="272" height="133"><span class="sgb">SGB<small>Battery Swap</small></span></div></div>
+  <img loading="lazy" decoding="async" class="ph pv" src="img/volta-app.webp" alt="Layar beranda aplikasi Volta" width="750" height="1988">
+  <img loading="lazy" decoding="async" class="ph ps" src="img/semolis-app.webp" alt="Layar beranda aplikasi SeMoLis" width="750" height="2086">
+  <img loading="lazy" decoding="async" class="hd" src="img/head.png" alt="" style="right:-3%;top:-60px;width:clamp(70px,10vw,120px);transform:rotate(10deg);z-index:4">
   <div class="stat" style="left:50%;bottom:-26px;transform:translateX(-50%) rotate(3deg);background:var(--rcg);color:var(--ink)">3 APP<small style="color:var(--ink)">satu ekosistem</small></div>
  </div>
 </div>
@@ -367,7 +366,7 @@ dialog .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.stack span
 <path d="M938 142 V393" stroke="#5f79b8" stroke-width="2"/><path d="M947 142 V393" stroke="#5f79b8" stroke-width="2"/><path d="M956 142 V393" stroke="#5f79b8" stroke-width="2"/><path d="M965 142 V393" stroke="#5f79b8" stroke-width="2"/><path d="M974 142 V393" stroke="#5f79b8" stroke-width="2"/><path d="M983 142 V393" stroke="#5f79b8" stroke-width="2"/>
 <path d="M934 130 L990 116" stroke="#9fb6ff" stroke-width="3"/>
 <rect x="944" y="372" width="34" height="20" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3"/><rect x="951" y="168" width="22" height="150" rx="3" fill="#0B0F2E"/><text transform="translate(966 243) rotate(90)" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="11.5" letter-spacing="1" fill="#B6FF3B">MANGKULUHUR</text></g><path id="rd" d="M950 170 L140 170 C30 170 30 400 140 400 L860 400 C970 400 970 630 860 630 L50 630" fill="none" stroke="#0B0F2E" stroke-width="62" stroke-linecap="round"/><path d="M950 170 L140 170 C30 170 30 400 140 400 L860 400 C970 400 970 630 860 630 L50 630" fill="none" stroke="#3a3f55" stroke-width="54" stroke-linecap="round"/><path d="M950 170 L140 170 C30 170 30 400 140 400 L860 400 C970 400 970 630 860 630 L50 630" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="18 16"/><path id="trail" d="M950 170 L140 170 C30 170 30 400 140 400 L860 400 C970 400 970 630 860 630 L50 630" fill="none" stroke="#B6FF3B" stroke-width="9" stroke-linecap="round"/></svg>
-  <img class="car" id="car" src="img/head.png" alt="">
+  <img loading="lazy" decoding="async" class="car" id="car" src="img/head.png" alt="">
  </div>
  </div>
 </section>
@@ -376,7 +375,7 @@ dialog .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.stack span
  <div class="ghost" style="top:6%">AYO BIKIN APLIKASI</div>
  <div class="ghost" style="bottom:10%;text-align:right">FLUTTER · MOBILE · WEB</div>
  <div class="mail">
-  <img class="hd" src="img/head.png" alt="" style="left:-44px;top:-96px;width:clamp(80px,11vw,120px);transform:rotate(-8deg)">
+  <img loading="lazy" decoding="async" class="hd" src="img/head.png" alt="" style="left:-44px;top:-96px;width:clamp(80px,11vw,120px);transform:rotate(-8deg)">
   <div class="wt">kerja-sama.exe<span class="ctl"><i>–</i><i>□</i><i>×</i></span></div>
   <div class="in">
    <h2>Ayo bangun aplikasi yang tetap jalan.</h2>
@@ -393,7 +392,7 @@ dialog .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.stack span
 </section>
 </main>
 
-<dialog id="dlg"><div class="wt light"><span id="df"></span><span class="ctl"><button id="dx" aria-label="Tutup">×</button></span></div><img id="di" alt=""><div class="in"><h3 id="dt"></h3><p id="dr" style="font-weight:600;color:var(--blue)"></p><p id="dd"></p><div class="stack" id="ds"></div><div class="row" style="justify-content:flex-start" id="dl"></div></div></dialog>
+<dialog id="dlg"><div class="wt light"><span id="df"></span><span class="ctl"><button id="dx" aria-label="Tutup">×</button></span></div><img loading="lazy" decoding="async" id="di" alt=""><div class="in"><h3 id="dt"></h3><p id="dr" style="font-weight:600;color:var(--blue)"></p><p id="dd"></p><div class="stack" id="ds"></div><div class="row" style="justify-content:flex-start" id="dl"></div></div></dialog>
 
 <script>
 {
@@ -415,10 +414,22 @@ const roles=[
  {n:'Figma',i:'#i-pen',d:'Membaca desain dengan teliti lalu mengubahnya jadi widget yang konsisten.',t:'Figma · Design system · Prototype'}
 ];
 let r=0;
+// scatter roles over the whole canvas: rows fill the area, last row spreads out, seeded jitter so it looks hand-placed
+const jit=i=>{const x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
+const layoutRoles=()=>{const a=$('art'),W=a.clientWidth,H=a.clientHeight,els=[...a.querySelectorAll('.role')],n=els.length;if(!W||!H)return;
+ const top=W<560?96:24,maxC=Math.max(2,Math.floor(W/100)),rows=Math.max(Math.ceil(n/maxC),Math.round(Math.sqrt(n*Math.max(200,H-top-12)/W))),need=top+rows*108+12;
+ if(H<need){a.style.minHeight=need+'px';return}
+ const ch=(H-top-12)/rows,per=Array.from({length:rows},(_,r)=>Math.floor(n/rows)+(r<n%rows?1:0)); // spread items evenly over the rows, so no row is left half empty
+ a.style.setProperty('--ic',Math.max(44,Math.min(104,Math.min(W/per[0]*.45,ch*.4)))+'px');
+ let i=0;per.forEach((k,r)=>{const cw=W/k;for(let c=0;c<k;c++,i++){const e=els[i];
+  let x=(c+.5)*cw+(jit(i)-.5)*cw*.3,y=top+(r+.5)*ch+(jit(i+40)-.5)*ch*.26;
+  if(r===0&&c===k-1&&W>=560)y+=Math.min(ch*.3,60),x-=Math.min(cw*.25,50); // keep clear of the PILIH SATU sticker
+  e.style.left=Math.max(48,Math.min(W-48,x))+'px';e.style.top=Math.max(56,Math.min(H-40,y))+'px';e.style.setProperty('--rot',((jit(i+90)-.5)*10).toFixed(1)+'deg')}})};
+new ResizeObserver(layoutRoles).observe($('art'));
 const drawRoles=()=>{
  $('art').querySelectorAll('.role').forEach(e=>e.remove());
  $('art').insertAdjacentHTML('beforeend',roles.map((o,i)=>`<button class="role" data-i="${i}" aria-pressed="${i===r}" style="--d:${i}"><svg aria-hidden="true"><use href="${o.i}"/></svg><span>${o.n}</span></button>`).join(''));
- const o=roles[r];$('pl').textContent='PROPERTIES · LAYER '+(r+1);$('pt').textContent=o.n;$('pd').textContent=o.d;$('pg').innerHTML=o.t.split(' · ').map(x=>`<span>${esc(x)}</span>`).join('');const pc=document.querySelector('.props');pc.classList.remove('flash');void pc.offsetWidth;pc.classList.add('flash');
+ layoutRoles();const o=roles[r];$('pl').textContent='PROPERTIES · LAYER '+(r+1);$('pt').textContent=o.n;$('pd').textContent=o.d;$('pg').innerHTML=o.t.split(' · ').map(x=>`<span>${esc(x)}</span>`).join('');const pc=document.querySelector('.props');pc.classList.remove('flash');void pc.offsetWidth;pc.classList.add('flash');
 };
 $('art').addEventListener('click',e=>{const b=e.target.closest('.role');if(b){r=+b.dataset.i;drawRoles();$('art').querySelector('[aria-pressed=true]').focus()}});
 
@@ -480,7 +491,7 @@ const onScroll=()=>{
  let cur='top';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.id;
  links.forEach(a=>a.classList.toggle('on',a.dataset.s===cur));
 };
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+let tick=0;const onScrollRaf=()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;onScroll()})}};addEventListener('scroll',onScrollRaf,{passive:true});addEventListener('resize',onScrollRaf);
 drawRoles();drawWork();onScroll();
 }
 </script>
