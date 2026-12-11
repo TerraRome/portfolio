@@ -21,21 +21,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - run: flutter pub get
-
-      # Project pages live under /portfolio/, so the base href must match.
-      - run: flutter build web --release --base-href /portfolio/
-
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: build/web
+          # Static site; the Flutter app stays in the repo but is no longer deployed.
+          path: site
 
   deploy:
     needs: build

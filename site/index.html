@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tengku Alfarizi · Flutter & Mobile Engineer</title>
+<link rel="icon" href="img/me.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, playful, a builder's desktop
+   IDEA: the portfolio behaves like a retro OS: pixel tiles, .exe windows, a dock at the bottom
+   PICTURE: giant wide name split around the portrait, stickers and an ID badge floating over a pixel grid
+   COLOUR and TYPE: paper #EEF1F8, cobalt #1F4BFF dominant, navy #0A1450, lime #B6FF3B accent, pink #FF3DA5; Archivo wide 900 + Geist
+   LAYOUT: full-bleed bands (paper, cobalt, paper, cobalt, navy, cobalt, lime), floating dock nav */
+:root{--paper:#EEF1F8;--ink:#0B0F2E;--soft:#454D7E;--blue:#1F4BFF;--navy:#0A1450;--lime:#B6FF3B;--pink:#FF3DA5;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:900;line-height:1;margin:0;text-wrap:balance}
+a{color:inherit}
+.grid-bg{background-image:linear-gradient(rgba(31,75,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,75,255,.07) 1px,transparent 1px);background-size:44px 44px}
+.blue{background-color:var(--blue);color:#fff;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:44px 44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:10px;background:var(--lime);color:var(--ink);font:600 15px Geist,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.btn.w{background:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+/* dock */
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:6px;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:0 4px 8px rgba(14,22,78,.22),0 18px 40px -8px rgba(14,22,78,.38);max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
+.dock a{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 13px;border-radius:10px;text-decoration:none;font:600 14px Archivo,sans-serif;white-space:nowrap}
+.dock a.logo{font-stretch:125%;font-weight:800;letter-spacing:.04em}
+.dock a.logo i{width:22px;height:22px;border-radius:6px;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+.dock a.on{background:var(--blue);color:#fff}
+.dock a.cta{background:var(--lime);border:2px solid var(--ink)}
+.dock a:not(.on):not(.cta):hover{background:var(--paper)}
+/* hero */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.px{position:absolute;inset:0;pointer-events:none}
+.px i{position:absolute;width:var(--s);height:var(--s);border:2px solid var(--paper)}
+.stage{position:relative;flex:1;max-width:1280px;width:100%;margin:0 auto;padding:clamp(70px,10vh,120px) max(7vw,100px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);align-items:end}
+.name{position:absolute;left:0;right:0;top:clamp(80px,12vh,130px);display:flex;justify-content:space-between;padding:0 max(7vw,100px);font-size:clamp(36px,6.6vw,96px);color:var(--blue);letter-spacing:-.01em;z-index:1}
+.intro{position:relative;align-self:center;padding-top:16vh;z-index:3}
+.intro p{margin:0 0 22px;max-width:27ch;font-size:clamp(16px,1.4vw,19px)}
+.photo{position:relative;margin-bottom:-2px;z-index:2;align-self:end;justify-self:center;width:100%;max-width:400px}
+.photo img{display:block;width:100%;height:auto;filter:drop-shadow(4px 0px 0 #fff) drop-shadow(-4px 0px 0 #fff) drop-shadow(0px 4px 0 #fff) drop-shadow(0px -4px 0 #fff) drop-shadow(4px 0px 0 #B6FF3B) drop-shadow(-4px 0px 0 #B6FF3B) drop-shadow(0px 4px 0 #B6FF3B) drop-shadow(0px -4px 0 #B6FF3B) drop-shadow(2px 0px 0 #0B0F2E) drop-shadow(-2px 0px 0 #0B0F2E) drop-shadow(0px 2px 0 #0B0F2E) drop-shadow(0px -2px 0 #0B0F2E) drop-shadow(0 20px 30px rgba(10,20,80,.25))}
+.badge{position:relative;justify-self:end;align-self:start;margin-top:70px;z-index:3;animation:swing 5s ease-in-out infinite;transform-origin:50% 0}
+@keyframes swing{50%{transform:rotate(-4deg)}}
+.desk{position:relative;z-index:4;height:clamp(90px,16vh,150px);background:#fff;border-top:2px solid var(--ink);margin-top:-40px}
+.desk svg{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);width:min(300px,52vw)}
+.st{position:absolute;z-index:5;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-6deg)}}
+.proof{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.proof span{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:2px 9px;font-size:13px;font-weight:600}
+/* exe */
+.exe-wrap{height:220vh;position:relative}
+.exe-pin{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:12px 12px 84px}
+.exe{width:100%;height:100%;max-width:1400px;transform:scale(var(--k,.7));border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px -20px rgba(10,20,80,.5)}
+.wt{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--blue);color:#fff;border-bottom:2px solid var(--ink);font:800 15px Archivo,sans-serif;font-stretch:125%;letter-spacing:.03em}
+.wt .ctl{margin-left:auto;display:flex;gap:5px}.wt .ctl i,.ctl button{width:22px;height:22px;background:#fff;border:2px solid var(--ink);border-radius:3px;display:grid;place-items:center;color:var(--ink);font:700 12px Geist;font-style:normal;padding:0}
+.ctl button{cursor:pointer;width:32px;height:32px}
+.wt.light{background:#fff;color:var(--ink)}
+.mb{display:flex;gap:18px;padding:6px 14px;background:var(--navy);color:#fff;font-size:13px;white-space:nowrap;overflow:hidden}
+.mb b{background:var(--lime);color:var(--ink);padding:0 5px;border-radius:3px}.mb span:last-child{margin-left:auto;opacity:.7}
+.exe .body{flex:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:24px;padding:clamp(16px,3vw,36px);overflow:auto}
+.exe h2{font-size:clamp(28px,min(4.2vw,7vh),56px)}
+.exe .left p{opacity:.85;max-width:36ch}
+.props{position:relative;margin-top:24px;padding-bottom:20px!important;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:16px 18px;box-shadow:0 6px 0 var(--ink);max-width:380px}
+.props small{font:600 11px Geist;letter-spacing:.08em;color:var(--soft)}
+.props h3{font-size:24px;margin:8px 0 6px}.props p{margin:0;font-size:15px}
+.props .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}.props .tags span{background:var(--paper);color:var(--blue);border:1.5px solid var(--blue);border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:600}
+.psd{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);background:var(--navy);border:2px solid var(--ink);border-radius:10px}
+.psd .tl{display:flex;flex-direction:column;gap:12px;align-items:center;padding:12px 0;background:#fff;color:var(--ink);border-right:2px solid var(--ink);border-radius:8px 0 0 8px}
+.psd .tl svg{width:18px;height:18px}
+.doc{display:flex;flex-direction:column}
+.doc .tab{background:#fff;color:var(--ink);font-size:12px;padding:4px 10px;border-bottom:2px solid var(--ink);border-radius:0 8px 0 0}
+.art{flex:1;position:relative;min-height:300px;background:var(--blue);background-image:linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.06) 75%),linear-gradient(45deg,rgba(255,255,255,.06) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.06) 75%);background-size:28px 28px;background-position:0 0,14px 14px;border-radius:0 0 8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));align-content:center;gap:12px 6px;padding:100px 14px 22px}
+.role{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:6px;cursor:pointer;color:inherit;font:inherit}
+.role svg{width:clamp(44px,min(5vw,8vh),70px);height:clamp(44px,min(5vw,8vh),70px);filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));animation:float 3.2s ease-in-out infinite;animation-delay:calc(var(--d) * -.45s)}
+.role:nth-of-type(even){margin-top:min(26px,3vh)}
+.role:hover svg{animation-play-state:paused;transform:translateY(-6px) rotate(-6deg) scale(1.08)}
+.role[aria-pressed=true] svg{animation:pop .5s ease,float 3.2s ease-in-out .5s infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes pop{40%{transform:scale(1.25) rotate(-8deg)}}
+.props.flash{animation:pop2 .35s ease}@keyframes pop2{40%{transform:translateY(-4px) rotate(-1deg)}}
+.role span{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:2px 8px;font:700 13px Geist;text-align:center;max-width:100%}
+.role[aria-pressed=true]{outline:2px dashed #fff;outline-offset:2px}
+.role[aria-pressed=true] span{background:var(--lime)}
+.pick{position:absolute;right:12px;top:12px;width:92px;height:92px;z-index:2}.pick path{transform-origin:50px 50px;animation:spin 10s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* real app carousel */
+.apps{background:var(--navy);color:#fff}
+.apps-bar{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;padding:clamp(50px,7vw,90px) 5vw 28px;max-width:1240px;margin:0 auto}
+.apps-bar h2{font-size:clamp(40px,6vw,76px);margin:8px 0 0}
+.live{display:inline-flex;align-items:center;gap:8px;font:700 13px Archivo;letter-spacing:.08em;color:var(--lime)}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--lime);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.apps-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.arr{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--lime);font:900 18px Archivo;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.rtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rtrack::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+@media(max-width:600px){.apps-nav .tabs{order:-1;width:100%}}
+/* pinned on desktop: vertical scroll drives the slides */
+.apps.pin{height:calc(100svh + 140vh)}
+.apps.pin .apps-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.apps.pin .apps-bar{padding:22px 5vw 14px;max-width:none;width:100%}
+.apps.pin .apps-bar h2{font-size:clamp(30px,3.6vw,52px);margin:4px 0 0}
+.apps.pin .rtrack{flex:1;overflow:hidden;scroll-snap-type:none}
+.apps.pin .slide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto auto auto auto;align-content:center;column-gap:4vw;text-align:left;padding:20px 5vw 90px}
+.apps.pin .slide>*{grid-column:1}.apps.pin .slide>.show{grid-column:2;grid-row:1/5;margin:0;width:100%;align-self:center}
+.apps.pin .slide .chip{justify-self:start}
+.apps.pin .slide h2{font-size:clamp(30px,3.8vw,56px);margin:12px 0;max-width:none}
+.apps.pin .slide>p{margin:0 0 20px;font-size:15px;max-width:none}
+.apps.pin .slide .row{justify-content:flex-start}
+.apps.pin .show .ph{width:clamp(64px,8vw,118px);bottom:-36px;right:-2%}.apps.pin .feat.volta .ph{width:clamp(64px,8.5vw,125px);bottom:-50px}.apps.pin .feat.volta .pv{left:-3%}.apps.pin .feat.volta .ps{right:-3%}
+/* featured */
+.kb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px;margin:22px auto 0;text-align:left}
+.kc{background:rgba(255,255,255,.14);border:2px solid var(--ink);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 0 var(--ink)}
+.kc b{font:700 11px Archivo;letter-spacing:.06em;text-transform:uppercase;color:inherit;display:flex;justify-content:space-between}
+.kc b::after{content:"";width:16px;height:16px;flex:none;transform:rotate(25deg);background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 14v8' stroke='%230B0F2E' stroke-width='2.5' stroke-linecap='round'/><path d='M7 14h10l-2-4V5h1.5V2h-9v3H9v5z' fill='%23FF3DA5' stroke='%230B0F2E' stroke-width='1.8' stroke-linejoin='round'/></svg>") center/contain no-repeat}
+.kc span{background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-left:5px solid var(--rcg);border-radius:6px;padding:5px 8px;font:600 13px Geist}
+.feat.volta .kc{background:rgba(255,255,255,.35)}
+.apps.pin .kb{margin:16px 0 0}
+.apps.pin .slide .btn{min-height:40px;padding:0 14px;font-size:14px}.apps.pin .slide .row{gap:8px}
+@media(max-height:760px){.apps.pin .slide>p{font-size:13.5px;line-height:1.5;margin-bottom:14px}.apps.pin .slide h2{font-size:clamp(26px,3.2vw,44px);margin:8px 0}.apps.pin .kc{padding:6px;gap:4px}.apps.pin .kc span{padding:3px 8px;font-size:12px}.apps.pin .kb{margin-top:12px}}
+
+.feat{--rc1:#662d91;--rc2:#1f70b0;--rcg:#6bd84f;--rcy:#fed801;padding:clamp(70px,10vw,130px) 5vw clamp(90px,12vw,150px);text-align:center;overflow-x:clip;color:#fff;background-color:var(--rc1);background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(180deg,var(--rc1),#424fa1 55%,var(--rc2));background-size:44px 44px,44px 44px,100% 100%}
+.feat .btn{background:var(--rcg)}.feat .btn.w{background:#fff}
+.feat.volta{--rc1:#4caa6a;--rc2:#a3d54b;--rcg:#f39c34;--rcy:#fff;color:var(--ink);background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(160deg,var(--rc1),#7cc35a 55%,var(--rc2))}
+.feat.volta>p{color:#123d22}.feat.volta .chip i{background:#fff}
+.feat.volta .ph{width:clamp(80px,15vw,190px);bottom:-80px}.feat.volta .pv{left:3%;right:auto;transform:rotate(-5deg)}.feat.volta .ps{right:3%;transform:rotate(5deg)}.vb .logos{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3% 5%;width:min(58%,560px);margin-bottom:6%}.vb .logos img{height:auto}.vb .logos img:first-child{width:100%}.vb .logos img+img{width:38%}.sgb{font:900 clamp(18px,3.6vw,46px) Archivo;font-stretch:125%;color:#0e7f4a;line-height:1;text-align:left}.sgb small{display:block;font:600 clamp(8px,1.1vw,13px) Geist;color:#3d6b4c;letter-spacing:.04em}.vb{aspect-ratio:16/9;background:radial-gradient(circle at 85% 20%,#e9f7d9,#fff 55%);display:grid;place-items:center}.show .banner.vb{display:grid}
+.feat .chip{display:inline-flex;align-items:center;gap:8px;font:700 15px Archivo}
+.feat .chip i{width:28px;height:28px;border-radius:50%;background:var(--rcy);color:var(--ink)!important;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.feat h2{font-stretch:100%;font-size:clamp(38px,6vw,78px);margin:18px auto;max-width:14ch}
+.feat>p{max-width:54ch;margin:0 auto 26px;color:#e6e2f3}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.show{position:relative;margin:56px auto 0;max-width:980px}
+.show .banner{width:100%;height:auto;border:2px solid var(--ink);border-radius:16px;display:block;box-shadow:0 14px 0 var(--ink)}
+.show .ph{position:absolute;right:3%;bottom:-50px;width:clamp(90px,12vw,150px);height:auto;border:5px solid var(--ink);border-radius:22px;box-shadow:0 20px 40px -10px rgba(10,20,80,.5);transform:rotate(5deg)}
+.stat{position:absolute;z-index:3;background:var(--navy);color:var(--lime);border:2px solid var(--ink);border-radius:10px;padding:8px 16px;font:900 clamp(18px,2.4vw,26px) Archivo;font-stretch:125%;transform:rotate(-6deg);box-shadow:0 5px 0 var(--ink);text-align:left}
+.stat small{display:block;font:500 12px Geist;color:#fff}
+/* work */
+.work{padding:clamp(70px,9vw,120px) 5vw}
+.work h2,.proc h2,.road h2{font-size:clamp(40px,6vw,76px)}
+.work .head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin:0 auto 28px;max-width:1240px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.tabs span{min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:600 14px Archivo;cursor:pointer;box-shadow:0 3px 0 var(--ink);display:inline-flex;align-items:center}
+.tabs button[aria-pressed=true]{background:var(--lime)}
+.tabs span{background:var(--navy);color:#fff;cursor:default}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px;max-width:1240px;margin:0 auto}
+.piece{border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;box-shadow:0 8px 0 var(--ink);transition:transform .2s}
+.piece:hover{transform:translateY(-6px) rotate(-1deg)}
+.piece .wt{font-size:12px;padding:6px 10px}.piece .wt .ctl i{width:16px;height:16px;font-size:9px}
+.piece .th{aspect-ratio:16/9;display:grid;place-items:center;position:relative;border-bottom:2px solid var(--ink);overflow:hidden}
+.piece .th img{width:100%;height:100%;object-fit:cover}.piece .th img.fit{object-fit:contain;padding:12%}
+.piece .th svg{width:30%}
+.piece .th b{position:absolute;left:14px;bottom:10px;font:900 22px Archivo;font-stretch:125%;color:#fff;text-shadow:0 2px 0 var(--ink)}
+.piece .th em{position:absolute;right:10px;top:10px;background:var(--pink);color:#fff;font:600 12px Geist;font-style:normal;padding:2px 9px;border-radius:99px;border:2px solid var(--ink)}
+.piece .cap{padding:12px 14px}.piece .cap b{display:block;font-family:Archivo}.piece .cap span{font-size:14px;color:var(--soft)}
+.hint{text-align:center;margin:26px 0 0;opacity:.8;font-size:15px}
+/* process */
+.proc{background:var(--navy);color:#fff}
+.proc-wrap{height:300vh;position:relative}
+.proc-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden;padding-bottom:70px}
+.track{display:flex;align-items:stretch;padding-left:5vw;will-change:transform}
+.intro-col{flex:none;width:min(440px,80vw);padding-right:40px;align-self:center}
+.intro-col p{color:#b9c0ee}
+.col{flex:none;width:min(340px,78vw);padding:36px 30px;border-left:1px solid rgba(255,255,255,.18)}
+.col svg{width:44px;height:44px}
+.col h3{font-size:clamp(22px,2vw,28px);margin:16px 0 12px;overflow-wrap:anywhere}
+.col p{color:#c8cdf0;margin:0 0 18px;font-size:16px}
+.col small{display:block;font:600 11px Geist;letter-spacing:.1em;color:#8d95c9}
+.col b{color:var(--lime);font-weight:500;font-size:15px}
+/* road */
+.road{padding:clamp(70px,9vw,120px) 5vw 140px;position:relative;overflow:hidden}
+.road h2,.road-pin>p{text-align:center}.road-pin>p{opacity:.85;margin:12px 0 0}
+.map{position:relative;max-width:1000px;margin:40px auto 0}
+.map svg.path{width:100%;height:auto;display:block}
+.stop{position:absolute;transform:translate(0,-50%);background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:6px 12px;box-shadow:0 4px 0 var(--ink);max-width:220px;z-index:2}
+.stop small{display:block;font-size:11px;color:var(--soft);line-height:1.3}.stop b{display:block;font:900 14px/1.15 Archivo;font-stretch:125%;text-transform:uppercase}
+.road.pin{height:360vh;padding:0;overflow:visible}
+.road.pin .road-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:16px 5vw 96px;overflow:hidden}
+.road.pin h2{font-size:clamp(32px,4.2vw,58px)}.road.pin .road-pin>p{margin-top:6px}
+.road.pin .map{width:min(1000px,calc((100svh - 250px)*1.49));margin:14px auto 0}
+.stop{transition:transform .25s,background .25s}.stop.on{background:var(--lime)}@media(min-width:601px){.stop.on{transform:translate(0,-50%) scale(1.06)}}
+.car{position:absolute;width:clamp(54px,7vw,80px);height:auto;transform:translate(-50%,-60%);z-index:3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.hd{position:absolute;height:auto;z-index:3;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(10,20,80,.35));animation:bob 4s ease-in-out infinite}
+/* contact */
+.end{background-color:var(--lime);background-image:linear-gradient(rgba(11,15,46,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(11,15,46,.08) 1px,transparent 1px);background-size:44px 44px;padding:clamp(80px,10vw,140px) 5vw 120px;position:relative;overflow:hidden}
+.ghost{position:absolute;left:-2vw;right:-2vw;font:900 clamp(60px,11vw,160px) Archivo;font-stretch:125%;color:transparent;-webkit-text-stroke:2px rgba(11,15,46,.14);white-space:nowrap;pointer-events:none}
+.mail{position:relative;max-width:720px;margin:0 auto;background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:visible;box-shadow:0 12px 0 var(--ink);z-index:2}
+.mail .wt{border-radius:12px 12px 0 0;padding-left:clamp(56px,8vw,96px)}
+.mail .in{padding:clamp(22px,4vw,44px)}
+.mail h2{color:var(--blue);font-size:clamp(32px,5.4vw,62px);text-transform:uppercase}
+.mail p{color:var(--soft);margin:18px 0 24px}
+.mail code{background:var(--paper);padding:2px 7px;border-radius:5px;color:var(--ink);overflow-wrap:anywhere}
+footer{position:relative;z-index:2;text-align:center;font-size:14px;margin-top:40px}
+dialog{background:#fff;color:var(--ink);color-scheme:light;border:2px solid var(--ink);border-radius:14px;padding:0;width:min(620px,94vw);box-shadow:0 10px 0 var(--ink)}
+dialog::backdrop{background:rgba(10,20,80,.3);backdrop-filter:blur(3px)}
+dialog .in{padding:22px}dialog h3{font-size:26px;margin-bottom:6px}dialog p{margin:0 0 12px;color:var(--soft)}
+dialog img{width:100%;display:block;border-bottom:2px solid var(--ink)}
+dialog .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.stack span{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600}
+@media(max-width:900px){
+ .px i:nth-child(-n+54){display:none}.stage{padding-inline:5vw}.name{padding-inline:5vw}.hero .st{display:none}
+ .stage{grid-template-columns:minmax(0,1fr);padding-top:calc(90px + 22vw)}
+ .name{font-size:clamp(34px,10vw,76px);flex-direction:column;align-items:center;top:70px}
+ .intro{padding-top:30px;text-align:center;justify-self:center;margin-bottom:24px}.intro p{margin-inline:auto}.proof{justify-content:center}
+ .photo{max-width:300px}.badge{display:none}
+ .exe-wrap{height:auto}.exe-pin{position:static;height:auto;padding:24px 10px}.exe{transform:none}
+ .exe .body{grid-template-columns:minmax(0,1fr)}.art{min-height:360px}
+ .proc-wrap{height:auto}.proc-pin{position:static;height:auto;padding:70px 0}.track{flex-direction:column;padding:0 5vw;transform:none!important}.intro-col,.col{width:auto}.col{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:28px 0}
+}
+@media(min-width:901px) and (max-height:880px){.exe-wrap{height:auto}.exe-pin{position:static;height:auto;padding:40px 12px}.exe{transform:none!important;height:auto}.exe .body{overflow:visible}}
+@media(max-width:600px){.stop{position:static;transform:none;margin:10px 0;max-width:none}.st.hide-m{display:none}.mail .hd{left:-8px!important;top:-80px!important}.props .hd{right:-8px!important}.stat{display:none}.show .ph{bottom:-24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}.exe{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-chat" viewBox="0 0 64 64"><path d="M8 10h48a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H26l-12 10v-10H8a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="#1F4BFF" stroke="#0B0F2E" stroke-width="3"/><circle cx="20" cy="29" r="5" fill="#B6FF3B"/><circle cx="32" cy="29" r="5" fill="#B6FF3B"/><circle cx="44" cy="29" r="5" fill="#B6FF3B"/></symbol>
+ <symbol id="i-play" viewBox="0 0 64 64"><path d="M14 4h36l10 10v36l-10 10H14L4 50V14z" fill="#1F4BFF" stroke="#0B0F2E" stroke-width="3"/><rect x="12" y="12" width="40" height="40" rx="4" fill="#fff" stroke="#0B0F2E" stroke-width="3"/><path d="M27 22v20l16-10z" fill="#1F4BFF"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 64 64"><path d="M32 56L8 32V18l8-8h10l6 6 6-6h10l8 8v14z" fill="#FF3DA5" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="18" width="6" height="6" fill="#fff"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 64 64"><path d="M32 3l6 23 23 6-23 6-6 23-6-23-23-6 23-6z" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/></symbol>
+ <symbol id="i-cursor" viewBox="0 0 64 64"><path d="M12 6l38 22-17 4-8 17z" fill="#fff" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/></symbol>
+ <symbol id="i-win" viewBox="0 0 64 64"><rect x="5" y="9" width="54" height="46" rx="6" fill="#fff" stroke="#0B0F2E" stroke-width="3"/><rect x="5" y="9" width="54" height="12" rx="6" fill="#1F4BFF" stroke="#0B0F2E" stroke-width="3"/><rect x="13" y="29" width="22" height="16" rx="3" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="2"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 64 64"><path d="M44 6l14 14-32 32-17 4 4-17z" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/><path d="M38 12l14 14" stroke="#0B0F2E" stroke-width="3"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 64 64"><rect x="16" y="3" width="32" height="58" rx="7" fill="#fff" stroke="#0B0F2E" stroke-width="3"/><rect x="21" y="10" width="22" height="38" rx="2" fill="#1F4BFF"/><path d="M26 22h12M26 29h8" stroke="#B6FF3B" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="54" r="2.5" fill="#0B0F2E"/></symbol>
+ <symbol id="i-code" viewBox="0 0 64 64"><rect x="4" y="10" width="56" height="38" rx="5" fill="#0B0F2E" stroke="#0B0F2E" stroke-width="3"/><rect x="8" y="14" width="48" height="30" rx="2" fill="#1F4BFF"/><path d="M24 22l-7 7 7 7M40 22l7 7-7 7" fill="none" stroke="#B6FF3B" stroke-width="3.5" stroke-linecap="round"/><path d="M0 52h64l-4 6H4z" fill="#d6dbea" stroke="#0B0F2E" stroke-width="3"/></symbol>
+ <symbol id="i-db" viewBox="0 0 64 64"><ellipse cx="32" cy="14" rx="22" ry="8" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3"/><path d="M10 14v36c0 4 10 8 22 8s22-4 22-8V14" fill="#fff" stroke="#0B0F2E" stroke-width="3"/><path d="M10 26c0 4 10 8 22 8s22-4 22-8M10 38c0 4 10 8 22 8s22-4 22-8" fill="none" stroke="#0B0F2E" stroke-width="3"/></symbol>
+ <symbol id="i-fire" viewBox="0 0 64 64"><path d="M32 4c4 12 18 18 18 34a18 18 0 0 1-36 0c0-8 4-12 8-16 0 6 4 8 6 8 0-10 0-18 4-26z" fill="#FF3DA5" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/><path d="M32 34c3 4 8 6 8 12a8 8 0 0 1-16 0c0-4 4-6 8-12z" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3"/></symbol>
+ <symbol id="i-rocket" viewBox="0 0 64 64"><path d="M32 4c12 8 16 22 12 38H20C16 26 20 12 32 4z" fill="#fff" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="24" r="6" fill="#1F4BFF" stroke="#0B0F2E" stroke-width="3"/><path d="M24 48l-4 12M40 48l4 12M32 48v12" stroke="#B6FF3B" stroke-width="4" stroke-linecap="round"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 64 64"><path d="M36 3L10 36h18l-4 25 30-35H34z" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 64 64"><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#0B0F2E" stroke-width="5"/><rect x="12" y="28" width="40" height="30" rx="6" fill="#FF3DA5" stroke="#0B0F2E" stroke-width="3"/><circle cx="32" cy="42" r="4" fill="#fff"/></symbol>
+ <symbol id="i-git" viewBox="0 0 64 64"><path d="M20 14v36M20 26c0 10 24 4 24 16" fill="none" stroke="#0B0F2E" stroke-width="5"/><circle cx="20" cy="14" r="8" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3"/><circle cx="20" cy="52" r="8" fill="#fff" stroke="#0B0F2E" stroke-width="3"/><circle cx="44" cy="44" r="8" fill="#FF3DA5" stroke="#0B0F2E" stroke-width="3"/></symbol>
+ <symbol id="i-api" viewBox="0 0 64 64"><rect x="4" y="16" width="56" height="32" rx="16" fill="#fff" stroke="#0B0F2E" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="16" fill="#1F4BFF">API</text></symbol>
+ <symbol id="i-dart" viewBox="0 0 64 64"><path d="M10 22L28 4h18l14 14v18L42 54H22L10 42z" fill="#0A1450" stroke="#0B0F2E" stroke-width="3"/><path d="M10 22l32 32H22L10 42zM28 4h18l14 14H42z" fill="#3ddcff" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/></symbol>
+ <symbol id="i-cloud" viewBox="0 0 64 64"><path d="M18 48a12 12 0 0 1-1-24 16 16 0 0 1 30-4 12 12 0 0 1 3 28z" fill="#fff" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/><text x="33" y="41" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="13" fill="#ff9900">AWS</text></symbol>
+ <symbol id="i-node" viewBox="0 0 64 64"><path d="M32 4l24 14v28L32 60 8 46V18z" fill="#3fa037" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/><text x="32" y="38" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="13" fill="#fff">JS</text></symbol>
+ <symbol id="i-pay" viewBox="0 0 64 64"><rect x="4" y="14" width="56" height="38" rx="6" fill="#fff" stroke="#0B0F2E" stroke-width="3"/><rect x="4" y="22" width="56" height="8" fill="#0A1450"/><rect x="11" y="37" width="16" height="9" rx="2" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="2"/><circle cx="44" cy="41" r="5" fill="#FF3DA5"/><circle cx="51" cy="41" r="5" fill="#1F4BFF" fill-opacity=".85"/></symbol>
+ <symbol id="i-laravel" viewBox="0 0 64 64"><path d="M8 14l14-8 14 8v16l14-8 14 8v16L36 58 22 50 8 42z" fill="#ff2d20" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round" transform="translate(-4 0)"/><path d="M4 14l14 8 14-8M18 22v28M32 30l14 8 14-8M46 38v12" fill="none" stroke="#0B0F2E" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+ <symbol id="i-car" viewBox="0 0 64 64"><rect x="10" y="6" width="44" height="52" rx="12" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3"/><rect x="16" y="14" width="32" height="12" rx="3" fill="#1F4BFF" stroke="#0B0F2E" stroke-width="2"/><rect x="16" y="40" width="32" height="8" rx="3" fill="#1F4BFF" stroke="#0B0F2E" stroke-width="2"/></symbol>
+</svg>
+
+<nav class="dock" aria-label="Navigasi">
+ <a class="logo" href="#top"><i>T</i>TENGKU</a>
+ <a href="#top" data-s="top">Home</a><a href="#exe" data-s="exe">Developer.exe</a><a href="#app" data-s="app">Real App</a><a href="#karya" data-s="karya">Proyek</a><a href="#proses" data-s="proses">Proses</a><a href="#perjalanan" data-s="perjalanan">Perjalanan</a>
+ <a class="cta" href="#kontak">Hubungi saya</a>
+</nav>
+
+<main>
+<section class="hero grid-bg" id="top">
+ <div class="px" id="px" aria-hidden="true"></div>
+ <h1 class="name"><span>TENGKU</span><span>ALFARIZI</span></h1>
+ <div class="stage">
+  <div class="intro">
+   <p><b>Engineer Flutter & Mobile.</b> Saya membangun aplikasi Flutter offline-first untuk pembayaran dan mobilitas, dan sudah lebih dari empat tahun merilis produk yang tetap berjalan saat jaringan bermasalah.</p>
+   <a class="btn" href="#kontak">Hubungi saya</a>
+   <div class="proof"><span>4+ thn Flutter</span><span>10 proyek</span><span>Flutter · BLoC · Firebase</span></div>
+  </div>
+  <div class="photo"><img src="img/me.png" alt="Foto Tengku Alfarizi" width="354" height="472"></div>
+  <div class="badge" aria-hidden="true">
+   <svg width="190" height="300" viewBox="0 0 190 300"><path d="M70 0l10 110M120 0l-10 110" stroke="#1F4BFF" stroke-width="14"/><rect x="82" y="104" width="26" height="18" rx="3" fill="#c9cfdf" stroke="#0B0F2E" stroke-width="3"/><rect x="10" y="120" width="170" height="170" rx="16" fill="#fff" stroke="#0B0F2E" stroke-width="3"/><path d="M95.0 136.0L100.4 145.7L110.0 140.0L109.8 151.2L121.0 151.0L115.3 160.6L125.0 166.0L115.3 171.4L121.0 181.0L109.8 180.8L110.0 192.0L100.4 186.3L95.0 196.0L89.6 186.3L80.0 192.0L80.2 180.8L69.0 181.0L74.7 171.4L65.0 166.0L74.7 160.6L69.0 151.0L80.2 151.2L80.0 140.0L89.6 145.7z" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/><text x="95" y="170.5" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="12" fill="#0B0F2E">HALO!</text><rect x="22" y="212" width="146" height="60" fill="#fff" stroke="#1F4BFF" stroke-width="3"/><rect x="22" y="212" width="146" height="14" fill="#1F4BFF"/><text x="28" y="223" font-family="monospace" font-size="9" fill="#fff">DEVELOPER.EXE</text><text x="95" y="246" text-anchor="middle" font-family="monospace" font-weight="700" font-size="13" fill="#1F4BFF">TENGKU</text><text x="95" y="262" text-anchor="middle" font-family="monospace" font-weight="700" font-size="13" fill="#1F4BFF">ALFARIZI</text></svg>
+  </div>
+  <svg class="st hide-m" style="left:58%;top:40%;width:76px;height:76px" aria-hidden="true"><use href="#i-chat"/></svg>
+  <svg class="st hide-m" style="left:30%;top:22%;width:58px;height:58px;animation-delay:-1.5s" aria-hidden="true"><use href="#i-play"/></svg>
+  <svg class="st hide-m" style="left:33%;bottom:30%;width:40px;height:40px;animation-delay:-2.5s" aria-hidden="true"><use href="#i-heart"/></svg>
+  <svg class="st hide-m" style="right:8%;bottom:12%;width:66px;height:66px;animation-delay:-.8s" aria-hidden="true"><use href="#i-phone"/></svg>
+ </div>
+ <div class="desk"><svg viewBox="0 0 300 120" aria-hidden="true"><path d="M30 10h240v90H30z" fill="#b9bfcc" stroke="#0B0F2E" stroke-width="3"/><path d="M0 100h300l-12 18H12z" fill="#d6dbea" stroke="#0B0F2E" stroke-width="3"/><g transform="rotate(-8 150 55)"><rect x="118" y="28" width="64" height="50" rx="10" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3"/><text x="150" y="64" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="24" fill="#1F4BFF">HI!</text></g></svg></div>
+</section>
+
+<section class="exe-wrap" id="exe">
+ <div class="exe-pin"><div class="exe blue" id="exeWin">
+  <div class="wt">DEVELOPER.EXE<span class="ctl"><i>–</i><i>□</i><i>×</i></span></div>
+  <div class="mb"><b>Fl</b><span>File</span><span>Edit</span><span>Build</span><span>Run</span><span>Debug</span><span>Git</span><span>Window</span><span>main.dart · 100%</span></div>
+  <div class="body">
+   <div class="left">
+    <h2>Satu orang, satu stack utuh.</h2>
+    <p>Dari layar di HP sampai API di belakangnya, saya bekerja dekat dengan backend dan product. Pilih satu untuk melihat perkakasnya.</p>
+    <a href="#karya" style="color:#fff;font-weight:600">Lihat proyek →</a>
+    <div class="props" aria-live="polite"><img class="hd" src="img/head.png" alt="" style="right:-34px;top:-66px;width:86px;transform:rotate(8deg)"><small id="pl"></small><h3 id="pt"></h3><p id="pd"></p><div class="tags" id="pg"></div></div>
+   </div>
+   <div class="psd">
+    <div class="tl" aria-hidden="true"><svg><use href="#i-cursor"/></svg><svg><use href="#i-pen"/></svg><svg><use href="#i-spark"/></svg><svg><use href="#i-win"/></svg></div>
+    <div class="doc"><div class="tab">stack.dart @ 100% (Layer, RGB/8)</div><div class="art" id="art">
+     <svg class="pick" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l9 14 16-5 1 17 16 6-9 14 9 14-16 6-1 17-16-5-9 14-9-14-16 5-1-17-16-6 9-14-9-14 16-6 1-17 16 5z" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3"/><text x="50" y="47" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="13" fill="#0B0F2E">PILIH</text><text x="50" y="62" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="13" fill="#0B0F2E">SATU!</text></svg>
+    </div></div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<section class="apps" id="app" aria-roledescription="carousel" aria-label="Real App">
+ <div class="apps-pin">
+ <div class="apps-bar">
+  <div><span class="live"><i></i>LIVE DI PRODUCTION</span><h2>Real App.</h2></div>
+  <div class="apps-nav"><button class="arr" id="prv" aria-label="Sebelumnya">←</button><div class="tabs" id="atabs"><button aria-pressed="true" data-i="0">ReCharge</button><button aria-pressed="false" data-i="1">Volta · SeMoLis · SGB</button></div><button class="arr" id="nxt" aria-label="Berikutnya">→</button></div>
+ </div>
+ <div class="rtrack" id="rtrack">
+<div class="feat slide" id="unggulan" role="group" aria-roledescription="slide" aria-label="1 dari 2: ReCharge">
+ <span class="chip"><i>⚡</i>ReCharge</span>
+ <h2>Powerbank habis di jalan? Sewa saja.</h2>
+ <p>ReCharge adalah platform powerbank sharing berbasis IoT: cari stasiun, sewa lewat QR, pantau transaksi, lalu kembalikan di mana saja. Saya membangun aplikasi Flutter-nya, termasuk OTP WhatsApp, top-up saldo, dan berbagai metode pembayaran.</p>
+ <div class="row"><a class="btn" href="https://www.recharge.id/">Kunjungi recharge.id</a></div>
+ <div class="kb" aria-label="Stack"><div class="kc"><b>UI & State</b><span>Flutter</span><span>BLoC</span></div><div class="kc"><b>Data & DI</b><span>Dio</span><span>GetX DI</span></div><div class="kc"><b>Cloud</b><span>AWS Cognito</span><span>Firebase</span></div></div>
+ <div class="show">
+  <img class="banner" src="img/recharge.png" alt="Banner aplikasi ReCharge" width="1280" height="720">
+  <img class="hd" src="img/head.png" alt="" style="right:-2%;bottom:52%;width:clamp(70px,10vw,120px);transform:rotate(10deg);z-index:4"><img class="ph" src="img/rc-home.webp" alt="Layar beranda ReCharge" width="718" height="1599">
+  <div class="stat" style="left:-2%;top:14%;background:var(--rcy);color:var(--ink)">QR<small style="color:var(--ink)">sewa & kembalikan</small></div>
+  <div class="stat" style="left:30%;bottom:-26px;transform:rotate(4deg);background:var(--rcg);color:var(--ink)">2023 →<small style="color:var(--ink)">rilis & terus jalan</small></div>
+ </div>
+</div>
+
+<div class="feat volta slide" id="volta" role="group" aria-roledescription="slide" aria-label="2 dari 2: Volta">
+ <span class="chip"><i>V</i>Volta · SeMoLis · SGB</span>
+ <h2>Satu ekosistem untuk motor listrik.</h2>
+ <p>Tiga aplikasi yang saling terhubung. Volta untuk pemilik motor listrik: scan motor dan baterai, booking dan tukar baterai, beli paket, cari dealer. SeMoLis untuk sewa-milik motor listrik harian dengan saldo, status sewa, dan tukar titip baterai. SGB untuk stasiun tukar baterai: validasi baterai dan transaksinya. Saya membangun ketiganya dengan Flutter.</p>
+ <div class="row"><a class="btn" href="https://voltaindonesia.com/">voltaindonesia.com</a><a class="btn" href="https://www.sewamotorlistrik.com/">sewamotorlistrik.com</a></div>
+ <div class="kb" aria-label="Stack"><div class="kc"><b>UI & State</b><span>Flutter</span><span>BLoC</span></div><div class="kc"><b>Data & DI</b><span>Dio</span><span>GetX DI</span></div><div class="kc"><b>Cloud & IoT</b><span>Firebase</span><span>IoT</span></div></div>
+ <div class="show">
+  <div class="banner vb"><div class="logos"><img src="img/volta.webp" alt="Logo Volta" width="1199" height="365"><img src="img/semolis.webp" alt="Logo SeMoLis" width="272" height="133"><span class="sgb">SGB<small>Battery Swap</small></span></div></div>
+  <img class="ph pv" src="img/volta-app.webp" alt="Layar beranda aplikasi Volta" width="750" height="1988">
+  <img class="ph ps" src="img/semolis-app.webp" alt="Layar beranda aplikasi SeMoLis" width="750" height="2086">
+  <img class="hd" src="img/head.png" alt="" style="right:-3%;top:-60px;width:clamp(70px,10vw,120px);transform:rotate(10deg);z-index:4">
+  <div class="stat" style="left:50%;bottom:-26px;transform:translateX(-50%) rotate(3deg);background:var(--rcg);color:var(--ink)">3 APP<small style="color:var(--ink)">satu ekosistem</small></div>
+ </div>
+</div>
+ </div>
+ </div>
+</section>
+
+<section class="work blue" id="karya">
+ <div class="head"><h2>Karya pilihan.</h2><div class="tabs" id="tabs"></div></div>
+ <div class="gal" id="gal"></div>
+ <p class="hint">Klik proyek mana saja untuk membuka detailnya.</p>
+</section>
+
+<section class="proc" id="proses">
+ <div class="proc-wrap" id="procWrap"><div class="proc-pin"><div class="track" id="track">
+  <div class="intro-col"><h2>Dari ide sampai rilis.</h2><p>Setiap aplikasi melewati langkah yang sama, supaya yang dirilis tetap bisa dirawat tahun depan.</p></div>
+ </div></div></div>
+</section>
+
+<section class="road blue" id="perjalanan">
+ <div class="road-pin">
+ <h2>Perjalanan sejauh ini.</h2>
+ <p>Dari bangku kuliah sampai aplikasi mobilitas listrik.</p>
+ <div class="map" id="map">
+  <svg class="path" viewBox="0 0 1000 670" role="img" aria-label="Peta perjalanan dengan gedung kampus, kantor, dan rumah"><g aria-label="Kampus UNIPI" transform="translate(280 16)">
+<path d="M290 30 L302 22 V119 H290z" fill="#0e7f93" stroke="#0B0F2E" stroke-width="3"/>
+<rect x="302" y="22" width="90" height="97" fill="#1fc0d4" stroke="#0B0F2E" stroke-width="3"/>
+<rect x="304" y="34" width="86" height="5" fill="#0e7f93"/><rect x="304" y="45" width="86" height="5" fill="#0e7f93"/><rect x="304" y="56" width="86" height="5" fill="#0e7f93"/><rect x="304" y="67" width="86" height="5" fill="#0e7f93"/><rect x="304" y="78" width="86" height="5" fill="#0e7f93"/><rect x="304" y="89" width="86" height="5" fill="#0e7f93"/><rect x="304" y="100" width="86" height="5" fill="#0e7f93"/><rect x="304" y="111" width="86" height="5" fill="#0e7f93"/>
+<rect x="306" y="4" width="62" height="16" rx="2" fill="#fff" stroke="#0B0F2E" stroke-width="3"/><text x="337" y="16.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="12" fill="#e11d2e">UNIPI</text>
+<rect x="336" y="100" width="22" height="19" fill="#0B0F2E"/></g><g aria-label="Kantor PT Permata Solusindo" transform="translate(-430 16)">
+<path d="M520 44 L532 36 V119 H520z" fill="#b9c3dc" stroke="#0B0F2E" stroke-width="3"/>
+<rect x="532" y="36" width="84" height="83" fill="#eef1f8" stroke="#0B0F2E" stroke-width="3"/>
+<rect x="540" y="46" width="13" height="9" fill="#1F4BFF"/><rect x="540" y="59" width="13" height="9" fill="#1F4BFF"/><rect x="540" y="72" width="13" height="9" fill="#1F4BFF"/><rect x="540" y="85" width="13" height="9" fill="#1F4BFF"/><rect x="540" y="98" width="13" height="9" fill="#1F4BFF"/><rect x="559" y="46" width="13" height="9" fill="#1F4BFF"/><rect x="559" y="59" width="13" height="9" fill="#1F4BFF"/><rect x="559" y="72" width="13" height="9" fill="#1F4BFF"/><rect x="559" y="85" width="13" height="9" fill="#1F4BFF"/><rect x="559" y="98" width="13" height="9" fill="#1F4BFF"/><rect x="578" y="46" width="13" height="9" fill="#1F4BFF"/><rect x="578" y="59" width="13" height="9" fill="#1F4BFF"/><rect x="578" y="72" width="13" height="9" fill="#1F4BFF"/><rect x="578" y="85" width="13" height="9" fill="#1F4BFF"/><rect x="578" y="98" width="13" height="9" fill="#1F4BFF"/><rect x="597" y="46" width="13" height="9" fill="#1F4BFF"/><rect x="597" y="59" width="13" height="9" fill="#1F4BFF"/><rect x="597" y="72" width="13" height="9" fill="#1F4BFF"/><rect x="597" y="85" width="13" height="9" fill="#1F4BFF"/><rect x="597" y="98" width="13" height="9" fill="#1F4BFF"/>
+<rect x="560" y="104" width="28" height="15" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3"/></g><g aria-label="Rumah, tempat freelance" transform="translate(-298 86)">
+<rect x="608" y="226" width="86" height="53" fill="#fff" stroke="#0B0F2E" stroke-width="3"/>
+<path d="M598 230 L651 190 L704 230z" fill="#FF3DA5" stroke="#0B0F2E" stroke-width="3" stroke-linejoin="round"/>
+<rect x="672" y="196" width="12" height="20" fill="#eef1f8" stroke="#0B0F2E" stroke-width="3"/>
+<rect x="618" y="238" width="34" height="24" fill="#1F4BFF" stroke="#0B0F2E" stroke-width="3"/><path d="M626 256h18l3 4h-24z" fill="#B6FF3B"/><rect x="628" y="244" width="14" height="11" fill="#fff"/>
+<rect x="662" y="244" width="20" height="35" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3"/><circle cx="677" cy="262" r="2" fill="#0B0F2E"/></g><g aria-label="Mangkuluhur City, kantor PT Code Development Indonesia" transform="translate(60 595) scale(.6) translate(-914 -398)">
+<rect x="914" y="390" width="86" height="8" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3"/>
+<path d="M922 140 L932 128 V392 H922z" fill="#15224a" stroke="#0B0F2E" stroke-width="3"/>
+<path d="M932 128 L992 112 V392 H932z" fill="#2d4687" stroke="#0B0F2E" stroke-width="3"/>
+<path d="M938 142 V393" stroke="#5f79b8" stroke-width="2"/><path d="M947 142 V393" stroke="#5f79b8" stroke-width="2"/><path d="M956 142 V393" stroke="#5f79b8" stroke-width="2"/><path d="M965 142 V393" stroke="#5f79b8" stroke-width="2"/><path d="M974 142 V393" stroke="#5f79b8" stroke-width="2"/><path d="M983 142 V393" stroke="#5f79b8" stroke-width="2"/>
+<path d="M934 130 L990 116" stroke="#9fb6ff" stroke-width="3"/>
+<rect x="944" y="372" width="34" height="20" fill="#B6FF3B" stroke="#0B0F2E" stroke-width="3"/><rect x="951" y="168" width="22" height="150" rx="3" fill="#0B0F2E"/><text transform="translate(966 243) rotate(90)" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="11.5" letter-spacing="1" fill="#B6FF3B">MANGKULUHUR</text></g><path id="rd" d="M950 170 L140 170 C30 170 30 400 140 400 L860 400 C970 400 970 630 860 630 L50 630" fill="none" stroke="#0B0F2E" stroke-width="62" stroke-linecap="round"/><path d="M950 170 L140 170 C30 170 30 400 140 400 L860 400 C970 400 970 630 860 630 L50 630" fill="none" stroke="#3a3f55" stroke-width="54" stroke-linecap="round"/><path d="M950 170 L140 170 C30 170 30 400 140 400 L860 400 C970 400 970 630 860 630 L50 630" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="18 16"/><path id="trail" d="M950 170 L140 170 C30 170 30 400 140 400 L860 400 C970 400 970 630 860 630 L50 630" fill="none" stroke="#B6FF3B" stroke-width="9" stroke-linecap="round"/></svg>
+  <img class="car" id="car" src="img/head.png" alt="">
+ </div>
+ </div>
+</section>
+
+<section class="end" id="kontak">
+ <div class="ghost" style="top:6%">AYO BIKIN APLIKASI</div>
+ <div class="ghost" style="bottom:10%;text-align:right">FLUTTER · MOBILE · WEB</div>
+ <div class="mail">
+  <img class="hd" src="img/head.png" alt="" style="left:-44px;top:-96px;width:clamp(80px,11vw,120px);transform:rotate(-8deg)">
+  <div class="wt">kerja-sama.exe<span class="ctl"><i>–</i><i>□</i><i>×</i></span></div>
+  <div class="in">
+   <h2>Ayo bangun aplikasi yang tetap jalan.</h2>
+   <p>Terbuka untuk peran Flutter dan mobile engineering, juga proyek freelance. Email: <code>tengku.alfarizi1@gmail.com</code></p>
+   <div class="row" style="justify-content:flex-start">
+    <a class="btn" href="https://www.linkedin.com/in/tengku-alfarizi-a645b7249/">Sapa di LinkedIn</a>
+    <a class="btn w" href="https://wa.me/6285172270117">WhatsApp</a>
+    <a class="btn w" href="https://github.com/TerraRome">GitHub</a>
+    <a class="btn w" href="https://drive.google.com/file/d/1jd2Dxl_9avDi23Y-CLeF23mQXbYSaosb/view?usp=drive_link">Unduh CV</a>
+   </div>
+  </div>
+ </div>
+ <footer>Tengku Alfarizi · Flutter & Mobile Engineer · © 2026</footer>
+</section>
+</main>
+
+<dialog id="dlg"><div class="wt light"><span id="df"></span><span class="ctl"><button id="dx" aria-label="Tutup">×</button></span></div><img id="di" alt=""><div class="in"><h3 id="dt"></h3><p id="dr" style="font-weight:600;color:var(--blue)"></p><p id="dd"></p><div class="stack" id="ds"></div><div class="row" style="justify-content:flex-start" id="dl"></div></div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const roles=[
+ {n:'Flutter',i:'#i-phone',d:'Aplikasi produksi untuk pembayaran dan mobilitas listrik, dirilis ke Play Store dan App Store sejak 2021.',t:'Flutter · Material 3 · CustomPainter · GoRouter · Multi-flavor'},
+ {n:'Dart',i:'#i-dart',d:'Bahasa utama sehari-hari, dengan struktur yang jelas dan mudah diuji.',t:'Dart · Clean Architecture · Unit test'},
+ {n:'BLoC & Provider',i:'#i-win',d:'State management utama di produk produksi: BLoC untuk alur yang kompleks, Provider untuk yang ringan.',t:'BLoC · Provider · Riverpod · GetX · Redux'},
+ {n:'React Native',i:'#i-code',d:'Klien mobile untuk operasional driver dan pemesanan F&B.',t:'React Native · Redux · Expo'},
+ {n:'REST & API',i:'#i-api',d:'Integrasi API yang tahan banting, termasuk retry dan penanganan jaringan lemah.',t:'REST · Dio · JSON · OTP WhatsApp'},
+ {n:'Node.js & Express',i:'#i-node',d:'Backend JavaScript untuk API pemesanan F&B, lengkap dengan manajemen stok dan kas.',t:'Node.js · Express · REST API'},
+ {n:'Laravel',i:'#i-laravel',d:'Backend dan konsol web untuk operasional driver: absensi, biaya perjalanan, dan timesheet.',t:'Laravel · PHP · REST API'},
+ {n:'Firebase',i:'#i-fire',d:'Crash report, analitik, remote config, dan notifikasi di setiap produk.',t:'Crashlytics · Analytics · Remote Config · FCM'},
+ {n:'AWS & Amplify',i:'#i-cloud',d:'Layanan AWS untuk autentikasi dan backend aplikasi, terhubung langsung dari Flutter.',t:'AWS · Amplify · Cognito'},
+ {n:'Midtrans',i:'#i-pay',d:'Integrasi pembayaran untuk top-up saldo dan sewa di aplikasi mobilitas, dengan berbagai metode bayar.',t:'Midtrans · Top-up saldo · Multi metode bayar'},
+ {n:'Data lokal',i:'#i-db',d:'Offline-first: data tetap tersedia saat jaringan hilang.',t:'Hive · SQLite · SharedPreferences'},
+ {n:'Git & CI',i:'#i-git',d:'Alur rilis yang rapi dari branch sampai build staging dan produksi.',t:'Git · GitHub · GitLab · CI'},
+ {n:'Figma',i:'#i-pen',d:'Membaca desain dengan teliti lalu mengubahnya jadi widget yang konsisten.',t:'Figma · Design system · Prototype'}
+];
+let r=0;
+const drawRoles=()=>{
+ $('art').querySelectorAll('.role').forEach(e=>e.remove());
+ $('art').insertAdjacentHTML('beforeend',roles.map((o,i)=>`<button class="role" data-i="${i}" aria-pressed="${i===r}" style="--d:${i}"><svg aria-hidden="true"><use href="${o.i}"/></svg><span>${o.n}</span></button>`).join(''));
+ const o=roles[r];$('pl').textContent='PROPERTIES · LAYER '+(r+1);$('pt').textContent=o.n;$('pd').textContent=o.d;$('pg').innerHTML=o.t.split(' · ').map(x=>`<span>${esc(x)}</span>`).join('');const pc=document.querySelector('.props');pc.classList.remove('flash');void pc.offsetWidth;pc.classList.add('flash');
+};
+$('art').addEventListener('click',e=>{const b=e.target.closest('.role');if(b){r=+b.dataset.i;drawRoles();$('art').querySelector('[aria-pressed=true]').focus()}});
+
+const works=[
+ {real:1,t:'ReCharge',s:'Powerbank Sharing',c:'Mobilitas & IoT',y:'2023 — sekarang',role:'Mobile Developer (Flutter)',img:'img/recharge.png',d:'Powerbank sharing berbasis IoT: cari stasiun, sewa lewat QR, pantau transaksi, kembalikan di mana saja.',st:['Flutter','BLoC','Dio','GetX DI','AWS Cognito','Firebase'],l:[['Situs web','https://www.recharge.id/']]},
+ {real:1,t:'Volta',s:'EV Monitoring',c:'Mobilitas & IoT',y:'2023 — sekarang',role:'Mobile Developer (Flutter)',img:'img/volta.webp',fit:1,d:'Pantau dan kelola motor listrik serta baterai, dengan tukar baterai SGB dan sewa SeMoLis dalam satu aplikasi.',st:['Flutter','BLoC','Dio','GetX DI','Firebase'],l:[['Situs web','https://voltaindonesia.com/']]},
+ {real:1,t:'SGB',s:'Battery Swap Station',c:'Mobilitas & IoT',y:'2023 — sekarang',role:'Mobile Developer (Flutter)',ic:'#i-bolt',bg:'#B6FF3B',d:'Aplikasi sisi stasiun untuk validasi baterai dan transaksi tukar baterai di ekosistem Volta.',st:['Flutter','BLoC','Dio','Firebase'],l:[]},
+ {real:1,t:'SeMoLis',s:'Sewa Motor Listrik',c:'Mobilitas & IoT',y:'2023 — sekarang',role:'Mobile Developer (Flutter)',img:'img/semolis.webp',fit:1,d:'Aplikasi sewa-milik motor listrik: sewa harian, stasiun tukar baterai, dan pelacakan saldo.',st:['Flutter','BLoC','Dio','Firebase','IoT'],l:[['Situs web','https://www.sewamotorlistrik.com/']]},
+ {t:'Crimson Dragon Hot Pot',s:'Delivery',c:'Commerce',y:'2026',demo:1,role:'Flutter Developer',img:'img/hotpot.png',d:'Aplikasi pesan-antar hot pot: 26 layar dari onboarding sampai pelacakan kurir langsung, dengan design system crimson dan emas dari nol.',st:['Flutter','Riverpod','GoRouter','Material 3','CustomPainter'],l:[['Kode sumber','https://github.com/TerraRome/Hot-Pot']]},
+ {t:'TaskFlow',s:'Task Manager',c:'Produktivitas',y:'2026',demo:1,role:'Flutter Developer',img:'img/taskflow.png',d:'Manajer tugas dengan jadwal, proyek, dan statistik: 14 layar, mode gelap, dan penyimpanan offline tanpa backend.',st:['Flutter','Riverpod','Hive','SharedPreferences'],l:[['Kode sumber','https://github.com/TerraRome/TaskManager']]},
+ {t:'Tariq',s:'Haji & Umrah',c:'Produktivitas',y:'2023 — sekarang',role:'Mobile Developer (Flutter)',ic:'#i-spark',bg:'#0A1450',d:'Aplikasi pendamping agar jamaah tetap fokus dan khusyuk menjalani haji dan umrah.',st:['Flutter','BLoC','Dio','GetX DI'],l:[]},
+ {t:'BISPO',s:'Fashion Commerce',c:'Commerce',y:'2022',role:'Mobile Developer (Flutter)',ic:'#i-heart',bg:'#FF3DA5',d:'Aplikasi belanja pakaian untuk semua usia, dengan pelacakan pesanan dari checkout sampai pengiriman.',st:['Flutter','BLoC','Dio','GetX DI'],l:[]},
+ {t:'SigApp',s:'Driver Operations',c:'Produktivitas',y:'2019 — 2023',role:'Full-Stack Developer',ic:'#i-win',bg:'#EEF1F8',d:'Aplikasi driver, konsol web, dan backend untuk absensi, biaya perjalanan, dan verifikasi timesheet.',st:['React Native','Laravel','PHP','REST API'],l:[]},
+ {t:'TomsirApps',s:'F&B Ordering',c:'Commerce',y:'2021 — 2022',role:'Mobile & Full-Stack Developer',ic:'#i-chat',bg:'#B6FF3B',d:'Pemesanan makanan dan minuman dengan manajemen stok dan kas.',st:['React Native','Redux','Express','Node.js'],l:[]}
+];
+let cat='Semua';
+const drawWork=()=>{
+ const cats=['Semua',...new Set(works.filter(w=>!w.real).map(w=>w.c))];
+ $('tabs').innerHTML='<span>📁 Tengku / Proyek</span>'+cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+ $('gal').innerHTML=works.map((w,i)=>[w,i]).filter(([w])=>!w.real&&(cat==='Semua'||w.c===cat)).map(([w,i])=>`<button class="piece" data-i="${i}"><div class="wt light">${esc(w.t.toLowerCase().replace(/\s+/g,'-'))}.apk<span class="ctl"><i>–</i><i>□</i><i>×</i></span></div><div class="th" style="background:${w.bg||'#fff'}">${w.img?`<img src="${w.img}" alt="" loading="lazy" class="${w.fit?'fit':''}">`:`<svg aria-hidden="true"><use href="${w.ic}"/></svg><b>${esc(w.t)}</b>`}${w.demo?'<em>Demo</em>':''}</div><div class="cap"><b>${esc(w.t)} — ${esc(w.s)}</b><span>${esc(w.c)} · ${esc(w.y)}</span></div></button>`).join('');
+};
+const open=i=>{const w=works[i];$('df').textContent=w.t.toLowerCase().replace(/\s+/g,'-')+'.apk';$('di').hidden=!w.img;if(w.img)$('di').src=w.img;$('dt').textContent=w.t+' — '+w.s;$('dr').textContent=w.role+' · '+w.y;$('dd').textContent=w.d;$('ds').innerHTML=w.st.map(s=>`<span>${esc(s)}</span>`).join('');$('dl').innerHTML=w.l.map(([a,u])=>`<a class="btn" href="${esc(u)}">${esc(a)}</a>`).join('');$('dlg').showModal()};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawWork()}});
+$('gal').addEventListener('click',e=>{const b=e.target.closest('.piece');if(b)open(+b.dataset.i)});
+$('dx').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+const steps=[['#i-spark','RISET','Pahami alur bisnis dan transaksi yang tidak boleh gagal sebelum menulis satu baris kode.','Bertanya dulu, menebak belakangan.'],['#i-win','ARSITEKTUR','Lapisan yang jelas, state yang mudah diuji, keputusan sederhana.','Struktur yang bertahan dalam tim.'],['#i-pen','DESAIN KE KODE','Dari Figma ke widget yang rapi dan konsisten di semua layar.','Detail kecil ikut dikerjakan.'],['#i-phone','BANGUN','Offline-first, supaya aplikasi tetap bisa dipakai saat jaringan lemah atau hilang.','Jalan di jaringan Indonesia sungguhan.'],['#i-bolt','UJI','Crashlytics, analytics, dan build staging terpisah dari produksi.','Masalah ketahuan sebelum pengguna mengeluh.'],['#i-rocket','RILIS','Build multi-flavor ke Play Store dan App Store, lalu dipantau.','Saya mengirim.']];
+$('track').insertAdjacentHTML('beforeend',steps.map(s=>`<div class="col"><svg aria-hidden="true"><use href="${s[0]}"/></svg><h3>${s[1]}</h3><p>${s[2]}</p><small>KELEBIHAN SAYA</small><b>${s[3]}</b></div>`).join(''));
+
+const stops=[['2016 — 2020','Universitas Insan Pembangunan','Sarjana TI · IPK 3.83',690,75,621,170],['2019 — 2023','PT Permata Solusindo','Full-Stack Developer',210,75,138,170],['2021 — 2022','Freelance','Mobile & Full-Stack',420,310,353,400],['2023 — sekarang','PT Code Development Indonesia','Mobile Developer (Flutter) · Mangkuluhur City',135,540,86,630]];
+const rd=$('rd'),L=rd.getTotalLength(),trail=$('trail');trail.style.strokeDasharray=L;
+// path fraction nearest each building, then scroll->path knots that hold the car at every stop
+const sf=stops.map(([,,,,,x,y])=>{let best=0,bd=1e9;for(let i=0;i<=400;i++){const p=rd.getPointAtLength(L*i/400),d=(p.x-x)**2+(p.y-y)**2;if(d<bd){bd=d;best=i/400}}return best});
+const HOLD=.13,MV=(1-HOLD*sf.length)/sf.length,knots=[[0,0]];sf.forEach((f,i)=>{const u=knots[knots.length-1][0]+MV;knots.push([u,f],[u+HOLD,f])});knots[knots.length-1]=[1,sf[sf.length-1]];
+const remap=u=>{for(let i=1;i<knots.length;i++){const[a,fa]=knots[i-1],[b,fb]=knots[i];if(u<=b)return b>a?fa+(fb-fa)*(u-a)/(b-a):fb}return knots[knots.length-1][1]};
+$('map').insertAdjacentHTML('beforeend',stops.map(s=>`<div class="stop" style="left:${s[3]/10}%;top:${s[4]/6.7}%"><small>${s[0]}</small><b>${s[1]}</b><small>${s[2]}</small></div>`).join(''));
+
+const cols=['#1F4BFF','#1F4BFF','#1F4BFF','#6f8bff','#B6FF3B','#FF3DA5','#fff'];let h='';
+for(let k=0;k<54;k++){const side=k%2,s=[28,36,44][k%3],x=side?100-Math.random()*Math.random()*3:Math.random()*Math.random()*3,y=Math.random()*85;h+=`<i style="--s:${s}px;left:calc(${x}% - ${side?s:0}px);top:${y}%;background:${cols[k%cols.length]}"></i>`}
+for(let k=0;k<30;k++)h+=`<i style="--s:36px;left:${Math.random()*100}%;top:${Math.random()*4}%;background:${cols[k%cols.length]}"></i>`;
+$('px').innerHTML=h;
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,wide=()=>innerWidth>900;
+const prog=el=>{const b=el.getBoundingClientRect();return Math.min(1,Math.max(0,-b.top/Math.max(1,b.height-innerHeight)))};
+const tr=$('rtrack'),tb=[...document.querySelectorAll('#atabs button')],go0=i=>tr.scrollTo({left:Math.max(0,Math.min(tb.length-1,i))*tr.clientWidth,behavior:'smooth'}),cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+const app=$('app'),pinned=()=>app.classList.contains('pin'),go=i=>{i=Math.max(0,Math.min(tb.length-1,i));if(!pinned())return go0(i);scrollTo({top:app.offsetTop+i/(tb.length-1)*(app.offsetHeight-innerHeight)+1,behavior:'smooth'})};
+tb.forEach(b=>b.onclick=()=>go(+b.dataset.i));$('prv').onclick=()=>go(cur()-1);$('nxt').onclick=()=>go(cur()+1);
+tr.addEventListener('scroll',()=>{const c=cur();tb.forEach((b,i)=>b.setAttribute('aria-pressed',i==c))},{passive:true});
+const secs=[...document.querySelectorAll('main>section')],links=[...document.querySelectorAll('.dock a[data-s]')];
+const onScroll=()=>{
+ app.classList.toggle('pin',!reduce&&wide()&&innerHeight>=600);if(pinned()){const q=Math.min(1,Math.max(0,(prog(app)-.2)/.6));tr.scrollLeft=q*q*(3-2*q)*(tr.scrollWidth-tr.clientWidth)}
+ if(!reduce&&wide()){
+  $('exeWin').style.setProperty('--k',(.7+.3*Math.min(1,prog($('exe'))*2.2)).toFixed(3));
+  const t=$('track');t.style.transform=`translateX(${-prog($('procWrap'))*Math.max(0,t.scrollWidth-innerWidth+80)}px)`;
+ }
+ const road=$('perjalanan');road.classList.toggle('pin',!reduce&&wide()&&innerHeight>=640);const m=$('map').getBoundingClientRect(),u=road.classList.contains('pin')?prog(road):Math.min(1,Math.max(0,(innerHeight*.7-m.top)/m.height)),q=remap(u),hit=sf.findIndex(f=>Math.abs(f-q)<.004),pt=rd.getPointAtLength(L*q);trail.style.strokeDashoffset=L*(1-q);document.querySelectorAll('.stop').forEach((e,i)=>e.classList.toggle('on',i===hit));
+ const sv=$('map').querySelector('svg');$('car').style.left=pt.x/10+'%';$('car').style.top=pt.y/670*sv.clientHeight+'px';
+ let cur='top';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.id;
+ links.forEach(a=>a.classList.toggle('on',a.dataset.s===cur));
+};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+drawRoles();drawWork();onScroll();
+}
+</script>
+</body>
+</html>
